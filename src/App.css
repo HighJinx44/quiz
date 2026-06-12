@@ -1,0 +1,127 @@
+:root {
+  --main-background-color: white;
+  --main-border-color: rgb(209, 236, 245);
+  --quiz-background-color: rgb(231, 231, 231);
+  --button-border-color: rgb(0, 89, 119);
+  --text-color: black;
+  --opacity: 1;
+}
+
+.dark-theme {
+  --main-background-color: rgb(26, 26, 46);
+  --main-border-color: rgb(32, 21, 134);
+  --quiz-background-color: rgb(18, 14, 53);
+  --button-border-color: rgb(40, 26, 161);
+  --text-color: white;
+  --opacity: 0;
+}
+
+* {
+  transition: 1s, opacity 0.5s;
+
+}
+
+body {
+  margin: 0;
+  transition: 0s;
+}
+
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: "Nunito";
+  font-size: 32px;
+  user-select: none;
+  background-color: var(--main-background-color);
+  color: var(--text-color);
+}
+
+.quiz-container {
+  width: 60vw;
+  height: 80vh;
+  border: 5px solid var(--main-border-color);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  row-gap: 5px;
+}
+
+.question-container {
+  flex: 5;
+  display: flex;
+  background-color: var(--quiz-background-color);
+  width: 100%;
+  border-start-start-radius: 10px;
+  border-start-end-radius: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.buttons-container {
+  flex: 1;
+  display: flex;
+  background-color: var(--quiz-background-color);
+  width: 100%;
+  border-end-start-radius: 10px;
+  border-end-end-radius: 10px;
+  justify-content: space-around;  
+  align-items: center;
+}
+
+.start-button {
+  background-color: rgba(0, 0, 0, 0);
+  border: 2px solid var(--button-border-color);
+  border-radius: 8px;
+  font-size: 24px;
+  cursor: pointer;
+  height: 70%;
+  width: 180px;
+  color: var(--text-color);
+}
+
+.start-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.start-button:active {
+  transition: 0.1s ease-out;
+  transform: scale(0.9);
+  box-shadow: none;
+}
+
+.answer-button-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.answer-button {
+  animation: fadeIn 0.5s forwards;
+  background-color: rgba(0, 0, 0, 0);
+  height: 90%;
+  border: none;
+  flex: 1;
+  font-size: 24px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+    color: var(--text-color);
+    cursor: pointer;
+  }
+}
+
+.answer-button:hover {
+  font-size: 32px;
+  background-color: rgb(21, 16, 61);
+}
