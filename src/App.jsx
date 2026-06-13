@@ -36,9 +36,46 @@ function App() {
   const [points, setPoints] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [selectedCorrectAnswer, setSelectedCorrectAnswer] = useState(null);
+  const [showCorrectAnswer, setShowCorrectAnswer] = useState(false);
 
   const currentQuestionObject = questions.find(obj => obj.id===currentQuestion);
   const currentAnswersObject = answers.find(obj => obj.id===currentQuestion).answer;
+
+  function handleSelectedAnswer(item) {
+    setSelectedAnswer(item);
+    setTimeout(() => {
+      if (item === currentQuestionObject.correctAnswer) {
+        console.log('This is correct');
+        setSelectedCorrectAnswer(true);
+        setPoints(prev => prev+1);
+      } else {
+        console.log('This is incorrect');
+        setSelectedCorrectAnswer(false);
+      }
+      setTimeout(() => {
+        setShowCorrectAnswer(true);
+      }, 1000);
+      setTimeout(() => {
+        setCurrentQuestion(prev => {
+          if (prev+1 === questions.length) {
+            console.log('end');
+            setQuizStarted(false);
+            setTransition(false);
+            setCurrentQuestion(0);
+            setPoints(0);
+            setSelectedAnswer(null);
+            setSelectedCorrectAnswer(null);
+          } else {
+            return prev+1;
+          }
+          return prev;
+        });
+        setSelectedAnswer(null);
+        setSelectedCorrectAnswer(null);
+        setShowCorrectAnswer(false);
+      }, 3000);
+    }, 5000);
+  }
 
   return (
     <div className={quizStarted ? 'app dark-theme' : 'app'}>
@@ -61,27 +98,10 @@ function App() {
               <button 
               className='answer-button' 
               style={{'borderRight': i===3 ? '' : '1px solid grey',
-                      'backgroundColor': selectedAnswer === item && (selectedCorrectAnswer !== null ? (selectedCorrectAnswer ? 'green' : 'red') : 'orange'),
+                      'backgroundColor': showCorrectAnswer ? (item === currentQuestionObject.correctAnswer ? 'green' : 'red') : (selectedAnswer === item && (selectedCorrectAnswer !== null ? (selectedCorrectAnswer ? 'green' : 'red') : 'orange')),
                       'pointerEvents': selectedAnswer && 'none'}}
               key={i} 
-              onClick={() => {
-                setSelectedAnswer(item);
-                setTimeout(() => {
-                  if (item === currentQuestionObject.correctAnswer) {
-                    console.log('This is correct');
-                    setSelectedCorrectAnswer(true);
-                    setPoints(prev => prev+1);
-                  } else {
-                    console.log('This is incorrect');
-                    setSelectedCorrectAnswer(false);
-                  }
-                  setTimeout(() => {
-                    setCurrentQuestion(prev => prev+1);
-                    setSelectedAnswer(null);
-                    setSelectedCorrectAnswer(null);
-                  }, 3000);
-                }, 5000);
-              }}>
+              onClick={() => {handleSelectedAnswer(item)}}>
                 {item}
               </button>)}
             </div>)}
